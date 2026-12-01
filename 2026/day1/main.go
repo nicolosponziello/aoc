@@ -6,6 +6,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"time"
 )
 
 const sampleInput = `57
@@ -69,6 +70,7 @@ func computeValue(values [3]Entry) int64 {
 }
 
 func partOne(data []int) {
+	start := time.Now()
 	mapped := make(map[int]int)
 	for _, element := range data {
 		if _, exists := mapped[element]; !exists {
@@ -86,10 +88,12 @@ func partOne(data []int) {
 		return entries[i].Value > entries[j].Value
 	})
 
-	fmt.Printf("Part one: %d\n", computeValue([3]Entry(entries)))
+	fmt.Printf("Part one: %d (%d us)\n", computeValue([3]Entry(entries)), time.Since(start).Microseconds())
 }
 
 func partTwo(data []int) {
+	start := time.Now()
+
 	mapped := make(map[int]int)
 	for _, element := range data {
 		if _, exists := mapped[element]; !exists {
@@ -107,7 +111,7 @@ func partTwo(data []int) {
 		return entries[i].Value < entries[j].Value
 	})
 
-	fmt.Printf("Part two: %d\n", computeValue([3]Entry(entries)))
+	fmt.Printf("Part two: %d (%d us)\n", computeValue([3]Entry(entries)), time.Since(start).Microseconds())
 }
 
 func main() {
