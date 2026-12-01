@@ -1,28 +1,36 @@
 package libs
 
-type IntHeap []int
-
-func (h IntHeap) Len() int {
-	return len(h)
+type Entry struct {
+	Key   int
+	Value int
 }
 
-func (h IntHeap) Less(i, j int) bool {
-	return h[i] < h[j]
+type EntryHeap struct {
+	Items []Entry
+	Max bool
 }
 
-func (h IntHeap) Swap(i, j int) {
-	h[i], h[j] = h[j], h[i]
+func (h EntryHeap) Len() int { return len(h.Items) }
+func (h EntryHeap) Less(i, j int) bool {
+	if h.Max {
+		return h.Items[i].Value > h.Items[j].Value
+	}
+
+	return h.Items[i].Value < h.Items[j].Value
 }
 
-func (h *IntHeap) Push(x any) {
-	*h = append(*h, x.(int))
+func (h EntryHeap) Swap(i, j int) {
+	h.Items[i], h.Items[j] = h.Items[j], h.Items[i]
 }
 
-func (h *IntHeap) Pop() any {
-	old := *h
+func (h *EntryHeap) Push(x any) {
+	h.Items = append(h.Items, x.(Entry))
+}
+
+func (h *EntryHeap) Pop() any {
+	old := h.Items
 	n := len(old)
-	x := old[n-1]
-	*h = old[0 : n-1]
-
-	return x
+	item := old[n-1]
+	h.Items = old[:n-1]
+	return item
 }
