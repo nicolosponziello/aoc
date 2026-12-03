@@ -5,10 +5,6 @@ import (
 	"fmt"
 )
 
-func parseInput(file string) []string {
-	return input.ReadAllLines(file, true)
-}
-
 func findSquareFrom(data []string, startX, startY int) int {
 	count := 0
 	for rightCorner := startX + 1; rightCorner < len(data[0]); rightCorner++ {
@@ -28,23 +24,6 @@ func findSquareFrom(data []string, startX, startY int) int {
 		}
 	}
 	return count
-}
-
-func test() {
-	count := 0
-
-	data := parseInput("./test.txt")
-
-	for y, row := range data {
-		for x, cell := range row {
-			if cell == '#' {
-				// this is potentially the top left corner of the square
-				count += findSquareFrom(data, x, y)
-			}
-		}
-	}
-
-	fmt.Printf("Test: %d (5)\n", count)
 }
 
 func partOne(data []string) {
@@ -115,12 +94,9 @@ func partTwo(data []string) {
 
 func main() {
 	fmt.Println("--- Day 3: Foggy Forest ---")
-	data := parseInput("./input.txt")
+	data := input.ReadAllLines("./input.txt", true)
 
 	partOne(data)
 
-	//test
-	//data = parseInput("./input_2.txt")
 	partTwo(data)
-	//test()
 }
