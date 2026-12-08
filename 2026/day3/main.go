@@ -1,7 +1,7 @@
 package main
 
 import (
-	"aoc26/input"
+	"aoc26/internal/input"
 	"fmt"
 )
 

@@ -1,4 +1,4 @@
-package ds
+package heapUtils
 
 type Entry struct {
 	Key   int
@@ -7,7 +7,7 @@ type Entry struct {
 
 type EntryHeap struct {
 	Items []Entry
-	Max bool
+	Max   bool
 }
 
 func (h EntryHeap) Len() int { return len(h.Items) }

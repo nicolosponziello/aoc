@@ -1,8 +1,8 @@
 package main
 
 import (
+	"aoc26/internal/input"
 	"fmt"
-	"aoc26/input"
 	"strings"
 )
 
@@ -66,11 +66,11 @@ func partOne(data string) {
 	fmt.Printf("Part one: %d\n", res)
 }
 
-
 type Entry struct {
-	Key string
+	Key   string
 	Value int
 }
+
 func rearrangeProgram(program string) string {
 	frequencyMap := make(map[string]int)
 	for _, char := range program {
@@ -126,7 +126,7 @@ func partTwo(data string) {
 
 func main() {
 	test()
-	data := input.ReadAllLines("./input.txt")[0]
+	data := input.ReadAllLines("./input.txt", true)[0]
 	partOne(data)
 	partTwo(data)
 }

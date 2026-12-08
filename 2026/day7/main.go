@@ -1,8 +1,8 @@
 package main
 
 import (
-	"aoc26/ds"
-	"aoc26/input"
+	"aoc26/internal/grid"
+	"aoc26/internal/input"
 	"fmt"
 	"regexp"
 	"strconv"
@@ -14,8 +14,9 @@ var fromRegEx = regexp.MustCompile(`([A-Z]+) is ([+-]?\d+),([+-]?\d+) from (\w+)
 var betweenRegEx = regexp.MustCompile(`([A-Z]+) is between (\w+) and (\w+)$`)
 
 func partOne(file string) {
+	// Solved by recursively solve each dependency until the target coordinates are found
 	input := input.ReadAllLines(file, true)
-	coordinates := make(map[string]ds.Pos)
+	coordinates := make(map[string]grid.Pos)
 
 	// find showel
 	var shovelLine string
@@ -30,7 +31,10 @@ func partOne(file string) {
 	fmt.Println("Part 1:", shovelPos)
 }
 
-func resolve(targetLine string, coordinates map[string]ds.Pos, lines []string) ds.Pos {
+func resolve(targetLine string, coordinates map[string]grid.Pos, lines []string) grid.Pos {
+	if strings.TrimSpace(targetLine) == "" {
+		panic("Empty targetLine")
+	}
 	fmt.Println("Resolving", targetLine)
 	// if we already have the coordinates, return them
 	target := strings.Split(targetLine, " ")[0]
@@ -44,7 +48,7 @@ func resolve(targetLine string, coordinates map[string]ds.Pos, lines []string) d
 		node := parsed[1]
 		x, _ := strconv.Atoi(parsed[2])
 		y, _ := strconv.Atoi(parsed[3])
-		coordinates[node] = ds.Pos{X: x, Y: y}
+		coordinates[node] = grid.Pos{X: x, Y: y}
 		return coordinates[node]
 	}
 	if fromRegEx.Match([]byte(targetLine)) {
@@ -54,12 +58,12 @@ func resolve(targetLine string, coordinates map[string]ds.Pos, lines []string) d
 		dy, _ := strconv.Atoi(parsed[3])
 		fromNode := parsed[4]
 		if hasCoordinates(coordinates, fromNode) {
-			coordinates[node] = ds.Pos{X: coordinates[fromNode].X + dx, Y: coordinates[fromNode].Y + dy}
+			coordinates[node] = grid.Pos{X: coordinates[fromNode].X + dx, Y: coordinates[fromNode].Y + dy}
 			return coordinates[node]
 		} else {
 			line := findLineWithPrefix(fromNode, lines)
 			fromNodeCoord := resolve(line, coordinates, lines)
-			coordinates[node] = ds.Pos{X: fromNodeCoord.X + dx, Y: fromNodeCoord.Y + dy}
+			coordinates[node] = grid.Pos{X: fromNodeCoord.X + dx, Y: fromNodeCoord.Y + dy}
 			return coordinates[node]
 		}
 	}
@@ -68,8 +72,8 @@ func resolve(targetLine string, coordinates map[string]ds.Pos, lines []string) d
 		node := parsed[1]
 		b1 := parsed[2]
 		b2 := parsed[3]
-		var b1Coord ds.Pos
-		var b2Coord ds.Pos
+		var b1Coord grid.Pos
+		var b2Coord grid.Pos
 		if hasCoordinates(coordinates, b1) {
 			b1Coord = coordinates[b1]
 		} else {
@@ -84,11 +88,11 @@ func resolve(targetLine string, coordinates map[string]ds.Pos, lines []string) d
 			b2Coord = resolve(line, coordinates, lines)
 		}
 
-		coordinates[node] = ds.Pos{X: (b1Coord.X + b2Coord.X) / 2, Y: (b1Coord.Y + b2Coord.Y) / 2}
+		coordinates[node] = grid.Pos{X: (b1Coord.X + b2Coord.X) / 2, Y: (b1Coord.Y + b2Coord.Y) / 2}
 		return coordinates[node]
 	}
 
-	panic("Error")
+	panic("No solution for " + targetLine)
 }
 
 func findLineWithPrefix(prefix string, lines []string) string {
@@ -101,14 +105,18 @@ func findLineWithPrefix(prefix string, lines []string) string {
 	panic("No line found: " + prefix)
 }
 
-func hasCoordinates(coord map[string]ds.Pos, target string) bool {
+func hasCoordinates(coord map[string]grid.Pos, target string) bool {
 	_, exists := coord[target]
 	return exists
 }
 
 func partTwo(file string) {
+	// Dependency resolution does not work here, since there might be loops and some nodes do not have a definition
+	// but they appear only as part of a definition of another node
+
+	// must be solved as a constraint resolution problem
 	input := input.ReadAllLines(file, true)
-	coordinates := make(map[string]ds.Pos)
+	coordinates := make(map[string]grid.Pos)
 
 	// find X
 	var xLine string
@@ -127,5 +135,5 @@ func main() {
 	fmt.Println("--- Day 7: Lava Flows ---")
 
 	partOne("./input.txt")
-	partTwo("./input.txt")
+	partTwo("./example.txt")
 }

@@ -1,8 +1,10 @@
 package main
 
 import (
-	"aoc26/ds"
-	"aoc26/input"
+	"aoc26/internal/graph"
+	"aoc26/internal/grid"
+	"aoc26/internal/input"
+	"aoc26/internal/mapUtils"
 	"fmt"
 	"strconv"
 	"strings"
@@ -10,31 +12,46 @@ import (
 
 func partOne(data []string) {
 	lights := parseLightConnections(data)
-	graph := ds.NewGraphWithAdjMatrix(lights)
+	graph := graph.NewGraphWithAdjMatrix(lights)
 	graph.SetDoubleDirectionLinks()
 	allEccentricies := graph.AllEccentricities()
-	minKey, _ := ds.MinKey(allEccentricies)
+	minKey, _ := mapUtils.MinKey(allEccentricies)
 
 	fmt.Println("Part 1: ", minKey)
 }
 
 func partTwo(data []string) {
 	lights := parseLightConnections(data)
-	graph := ds.NewGraphWithAdjMatrix(lights)
+	graph := graph.NewGraphWithAdjMatrix(lights)
 	graph.SetDoubleDirectionLinks()
 
+	// find corners
 	corners := getCorners(graph)
-	fmt.Println(corners)
+
+	distances := graph.BFS(corners[0])
+
+	coordinates := make(map[int]grid.Pos)
+	coordinates[corners[0]] = grid.Pos{X: 0, Y: 0}
+
+	neighbours := graph.Adj[corners[0]]
+	coordinates[neighbours[0]] = grid.Pos{X: 0, Y: 1}
+	coordinates[neighbours[1]] = grid.Pos{X: 1, Y: 0}
+
+	maxDistance := 0
+	for _, d := range distances {
+		if d > maxDistance {
+			maxDistance = d
+		}
+	}
 }
 
-func getCorners(g *ds.Graph[int]) []int {
+func getCorners(g *graph.Graph[int]) []int {
 	var corners []int
 	for k, v := range g.Adj {
 		if len(v) == 2 {
 			corners = append(corners, k)
 		}
 	}
-
 	return corners
 }
 
@@ -61,10 +78,10 @@ func exampleOne() {
 	data := input.ReadAllLines("./example.txt", true)
 	lights := parseLightConnections(data)
 
-	graph := ds.NewGraphWithAdjMatrix(lights)
+	graph := graph.NewGraphWithAdjMatrix(lights)
 	graph.SetDoubleDirectionLinks()
 	allEccentricies := graph.AllEccentricities()
-	minKey, _ := ds.MinKey(allEccentricies)
+	minKey, _ := mapUtils.MinKey(allEccentricies)
 
 	fmt.Println("Example 1: ", minKey)
 }
@@ -77,4 +94,7 @@ func main() {
 	exampleOne()
 
 	partOne(data)
+
+	data = input.ReadAllLines("./example.txt", true)
+	partTwo(data)
 }

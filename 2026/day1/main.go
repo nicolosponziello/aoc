@@ -1,13 +1,13 @@
 package main
 
 import (
-	"aoc26/input"
+	heapUtils "aoc26/internal/heapUtils"
+	"aoc26/internal/input"
+	"container/heap"
 	"fmt"
 	"strconv"
 	"strings"
 	"time"
-	"container/heap"
-	"aoc26/ds"
 )
 
 const sampleInput = `57
@@ -62,7 +62,7 @@ func convertToLineInts(input []string) []int {
 }
 
 func main() {
-	input := input.ReadAllLines("./input.txt")
+	input := input.ReadAllLines("./input.txt", true)
 	data := convertToLineInts(input)
 
 	partOne(data)
@@ -72,7 +72,7 @@ func main() {
 func partOne(data []int) {
 	start := time.Now()
 
-	maxHeap := &ds.EntryHeap{Max: true}
+	maxHeap := &heapUtils.EntryHeap{Max: true}
 	heap.Init(maxHeap)
 
 	mapped := make(map[int]int)
@@ -84,17 +84,17 @@ func partOne(data []int) {
 	}
 
 	for k, v := range mapped {
-		heap.Push(maxHeap, ds.Entry{k, v})
+		heap.Push(maxHeap, heapUtils.Entry{Key: k, Value: v})
 	}
 
-	res := heap.Pop(maxHeap).(ds.Entry).Key *heap.Pop(maxHeap).(ds.Entry).Key * heap.Pop(maxHeap).(ds.Entry).Key
+	res := heap.Pop(maxHeap).(heapUtils.Entry).Key * heap.Pop(maxHeap).(heapUtils.Entry).Key * heap.Pop(maxHeap).(heapUtils.Entry).Key
 	fmt.Printf("Part one (heap): %d (%d us)\n", res, time.Since(start).Microseconds())
 }
 
 func partTwo(data []int) {
 	start := time.Now()
 
-	minHeap := &ds.EntryHeap{Max: false}
+	minHeap := &heapUtils.EntryHeap{Max: false}
 	heap.Init(minHeap)
 
 	mapped := make(map[int]int)
@@ -106,9 +106,9 @@ func partTwo(data []int) {
 	}
 
 	for k, v := range mapped {
-		heap.Push(minHeap, ds.Entry{k, v})
+		heap.Push(minHeap, heapUtils.Entry{Key: k, Value: v})
 	}
 
-	res := heap.Pop(minHeap).(ds.Entry).Key *heap.Pop(minHeap).(ds.Entry).Key * heap.Pop(minHeap).(ds.Entry).Key
+	res := heap.Pop(minHeap).(heapUtils.Entry).Key * heap.Pop(minHeap).(heapUtils.Entry).Key * heap.Pop(minHeap).(heapUtils.Entry).Key
 	fmt.Printf("Part two (heap): %d (%d us)\n", res, time.Since(start).Microseconds())
 }

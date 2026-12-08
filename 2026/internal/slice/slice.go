@@ -1,4 +1,4 @@
-package ds
+package slice
 
 func Sum(input []int) int {
 	sum := 0

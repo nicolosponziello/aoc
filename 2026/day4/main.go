@@ -1,8 +1,8 @@
 package main
 
 import (
-	"aoc26/input"
-	"aoc26/stringUtils"
+	"aoc26/internal/input"
+	su "aoc26/internal/stringUtils"
 	"fmt"
 	"strings"
 )
@@ -13,7 +13,7 @@ func findMinRepeatingSequenceLength(barcode string) int {
 			continue
 		}
 		// we consider chunks of lenght l. They should be compatible
-		chunks := stringUtils.Chunk(barcode, l)
+		chunks := su.Chunk(barcode, l)
 		found := true
 		for _, chunkA := range chunks {
 			for _, chunkB := range chunks {

@@ -1,8 +1,8 @@
 package main
 
 import (
-	"aoc26/ds"
-	"aoc26/input"
+	"aoc26/internal/input"
+	"aoc26/internal/slice"
 	"fmt"
 	"maps"
 	"regexp"
@@ -16,7 +16,7 @@ func partOne(data []string) {
 
 	numbers := exploreButtons(buttons, false, 3)
 
-	fmt.Println("Part 1: ", ds.Sum(numbers))
+	fmt.Println("Part 1: ", slice.Sum(numbers))
 }
 
 func partTwo(data []string) {
@@ -25,7 +25,7 @@ func partTwo(data []string) {
 	// kinda cheating but it works
 	numbers := exploreButtons(buttons, true, 1000)
 
-	fmt.Println("Part 2: ", ds.Sum(numbers))
+	fmt.Println("Part 2: ", slice.Sum(numbers))
 }
 
 func exploreButtons(buttons []string, limit bool, maxButtons int) []int {
@@ -59,7 +59,7 @@ func exampleOne() {
 
 	numbers := exploreButtons(buttons, false, 3)
 
-	fmt.Println("Example 1: ", ds.Sum(numbers))
+	fmt.Println("Example 1: ", slice.Sum(numbers))
 }
 
 var appendRegEx = regexp.MustCompile(`\[([0-9]+)\]`)

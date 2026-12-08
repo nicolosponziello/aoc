@@ -1,4 +1,6 @@
-package ds
+package graph
+
+import "slices"
 
 type Graph[T comparable] struct {
 	Adj map[T][]T
@@ -21,7 +23,9 @@ func NewGraphWithAdjMatrix[T comparable](adjMatrix map[T][]T) *Graph[T] {
 func (g *Graph[T]) SetDoubleDirectionLinks() {
 	for k, v := range g.Adj {
 		for _, x := range v {
-			g.Adj[x] = append(g.Adj[x], k)
+			if slices.Contains(g.Adj[x], k) == false {
+				g.Adj[x] = append(g.Adj[x], k)
+			}
 		}
 	}
 }
@@ -48,6 +52,27 @@ func (g *Graph[T]) Eccentricity(srcNode T) (int, bool) {
 	}
 
 	return maxDist, len(dist) == len(g.Adj)
+}
+
+func (g *Graph[T]) BFS(start T) map[T]int {
+	distances := make(map[T]int)
+	distances[start] = 0
+
+	queue := []T{start}
+	for len(queue) > 0 {
+		current := queue[0]
+		queue = queue[1:]
+
+		for _, neighbour := range g.Adj[current] {
+			if _, visited := distances[neighbour]; visited {
+				continue
+			}
+
+			distances[neighbour] = distances[current] + 1
+			queue = append(queue, neighbour)
+		}
+	}
+	return distances
 }
 
 func (g *Graph[T]) AllEccentricities() map[T]int {
